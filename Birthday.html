@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthdays | EverAfter Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles & Variables matching the EverAfter brand identity */
+        :root {
+            --bg-color: #fbf9f6;
+            --primary-color: #431d1d;
+            --accent-color: #bfa36a;
+            --text-dark: #2d2d2d;
+            --text-light: #666666;
+            --white: #ffffff;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: url("EverAfterBG.png") center/cover no-repeat fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: var(--white);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            color: var(--text-dark);
+            padding: 8px 10px;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 180px;
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            list-style: none;
+            padding: 8px 0;
+            border-radius: 12px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f5f5f5;
+        }
+
+        .caret {
+            margin-left: 6px;
+            font-size: 0.9rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-login {
+            text-decoration: none;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-signup {
+            text-decoration: none;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            background-color: #5c2929;
+        }
+
+        /* Birthday Hero Section */
+        .birthday-hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(67, 29, 29, 0.45), rgba(67, 29, 29, 0.45)), url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 0 auto 25px auto;
+        }
+
+        .intro-section h2 {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .intro-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 90px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* Recommended Venues Section */
+        .venues-section {
+            margin-bottom: 90px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .venue-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .venue-item {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .venue-img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .venue-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .venue-details {
+            padding: 25px 30px 30px 30px;
+        }
+
+        .venue-details h4 {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .venue-details p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* Birthday Gallery */
+        .birthday-gallery {
+            margin-bottom: 90px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Call To Action Consultation Form */
+        .cta-section {
+            background-color: var(--white);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.02);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .cta-section p {
+            color: var(--text-light);
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .consultation-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #e2dcd5;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            background-color: #fdfcfb;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn-submit {
+            grid-column: span 2;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .btn-submit:hover {
+            background-color: #5c2929;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 120px;
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        footer p {
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            header {
+                padding: 20px 4%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .consultation-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .btn-submit {
+                grid-column: span 1;
+            }
+        }
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(15, 12, 10, 0.55);
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 2000;
+        }
+
+        .popup-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-card {
+            width: min(460px, 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #fdf9f3 100%);
+            border: 1px solid rgba(191, 163, 106, 0.28);
+            border-radius: 28px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+            padding: 36px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .popup-title {
+            font-family: var(--font-serif);
+            color: var(--primary-color);
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+
+        .popup-message {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .popup-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .popup-button {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .popup-button:hover {
+            background: #5c2929;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            background: rgba(67, 29, 29, 0.08);
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="interactive.html" class="logo">Ever<span>After</span></a>
+        <nav>
+            <a href="#" class="active">Events</a>
+            <a href="#">About</a>
+            <div class="dropdown">
+                <button class="dropdown-toggle" aria-expanded="false" aria-controls="services-menu">Services <span class="caret">▾</span></button>
+                <ul id="services-menu" class="dropdown-menu" role="menu" aria-label="Services">
+                    <li><a role="menuitem" href="#">Design</a></li>
+                    <li><a role="menuitem" href="#">Development</a></li>
+                    <li><a role="menuitem" href="#">Marketing</a></li>
+                </ul>
+            </div>
+            <a href="#">Venues</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn-login">Log In</a>
+            <a href="signup.html" class="btn-signup">Sign Up</a>
+        </div>
+    </header>
+
+    <section class="birthday-hero">
+        <div class="hero-content">
+            <h1>Bespoke Birthday Celebrations</h1>
+            <p>Bringing custom themes, joyful color spaces, and elite coordinate features straight to your next major milestone celebration.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <section class="intro-section">
+            <div class="divider"></div>
+            <h2>Creative & Joyful Parties Tailored to Every Age</h2>
+            <p>At EverAfter, we transform milestones into artistic custom realities. From immersive children's wonderland party installations to sophisticated adult contemporary cocktail gatherings, we arrange the perfect visual theme and execution strategy.</p>
+        </section>
+
+        <section class="services-grid">
+            <div class="service-card">
+                <h3>Custom Theme Curation</h3>
+                <p>We work directly alongside your initial inspirations to draft deliberate color palettes, artistic centerpieces, and unforgettable balloon installations.</p>
+            </div>
+            <div class="service-card">
+                <h3>Elite Entertainment</h3>
+                <p>Sourcing luxury sound coordinators, live structural performance acts, customized cake creators, and immersive photo spaces.</p>
+            </div>
+            <div class="service-card">
+                <h3>Full Event Production</h3>
+                <p>Our dedicated team oversees everything ranging from prompt vendor delivery windows down to clean runtime operational scheduling.</p>
+            </div>
+        </section>
+
+        <section class="venues-section">
+            <h3 class="section-title">Perfect Birthday Venues</h3>
+            <div class="venue-cards">
+                <div class="venue-item">
+                    <div class="venue-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=800&auto=format&fit=crop" alt="Premium Garden Venue illuminated by string lights">
+                    </div>
+                    <div class="venue-details">
+                        <h4>Illuminated Garden</h4>
+                        <p>A natural scenic location ideal for bright afternoon family functions or evening string-lit champagne cocktail gatherings.</p>
+                    </div>
+                </div>
+                <div class="venue-item">
+                    <div class="venue-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=800&auto=format&fit=crop" alt="Modern Private Rooftop Lounge with city view">
+                    </div>
+                    <div class="venue-details">
+                        <h4>Private Rooftop Lounge</h4>
+                        <p>Sleek, modern contemporary environments highlighted by outstanding urban city skylines and energetic dynamic features.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="birthday-gallery">
+            <h3 class="section-title">Birthday Inspiration Gallery</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=600&auto=format&fit=crop" alt="Festive Party Decor Style">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=600&auto=format&fit=crop" alt="Cake Cutting Close Up Detail">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=600&auto=format&fit=crop" alt="Lively Festive Lights and Crowd Atmosphere">
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Let's Start Planning</h2>
+            <p>Connect with our expert coordinate designers today to turn your next birthday event vision into reality.</p>
+            
+            <form class="consultation-form" onsubmit="return handleConsultationSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Estimated Event Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="venue">Preferred Layout Space</label>
+                    <select id="venue">
+                        <option value="garden">Illuminated Garden Space</option>
+                        <option value="rooftop">Private Rooftop Lounge</option>
+                        <option value="other">Other / Custom Location</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Request Consultation</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EverAfter Events. All rights reserved.</p>
+    </footer>
+
+    <div class="popup-overlay" id="popupOverlay" aria-hidden="true">
+        <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+            <button type="button" class="popup-close" id="popupClose" aria-label="Close popup">&times;</button>
+            <p class="popup-title" id="popupTitle">Consultation Requested</p>
+            <p class="popup-message">An email has been sent to your inbox.</p>
+            <div class="popup-actions">
+                <button type="button" class="popup-button" id="popupOk">Continue Browsing</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPopup(message) {
+            const overlay = document.getElementById('popupOverlay');
+            overlay.querySelector('.popup-message').textContent = message;
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function closePopup() {
+            const overlay = document.getElementById('popupOverlay');
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        function handleConsultationSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const emailInput = form.querySelector('input[type="email"]');
+            let emailValue = emailInput?.value.trim() || '';
+            if (emailValue && !emailValue.includes('@')) {
+                emailValue = `${emailValue}@gmail.com`;
+            }
+            const displayEmail = emailValue || 'your email@gmail.com';
+            openPopup(`An email has been sent to ${displayEmail}`);
+            return false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('popupOverlay');
+            const closeButton = document.getElementById('popupClose');
+            const okButton = document.getElementById('popupOk');
+
+            closeButton?.addEventListener('click', closePopup);
+            okButton?.addEventListener('click', closePopup);
+            overlay?.addEventListener('click', (event) => {
+                if (event.target === overlay) closePopup();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && overlay?.classList.contains('open')) {
+                    closePopup();
+                }
+            });
+        });
+
+        (function(){
+            const toggles = document.querySelectorAll('.dropdown-toggle');
+
+            toggles.forEach(btn => {
+                const dropdown = btn.closest('.dropdown');
+                const menu = dropdown.querySelector('.dropdown-menu');
+
+                btn.addEventListener('click', () => {
+                    const open = dropdown.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open);
+                    if (open) menu.querySelector('a')?.focus();
+                });
+
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        dropdown.classList.add('open');
+                        btn.setAttribute('aria-expanded','true');
+                        menu.querySelector('a')?.focus();
+                    }
+                    if (e.key === 'Escape') {
+                        dropdown.classList.remove('open');
+                        btn.setAttribute('aria-expanded','false');
+                        btn.focus();
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdown.contains(e.target)) {
+                        dropdown.classList.remove('open');
+                        btn.setAttribute('aria-expanded','false');
+                    }
+                });
+
+                menu.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        dropdown.classList.remove('open');
+                        btn.setAttribute('aria-expanded','false');
+                        btn.focus();
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
